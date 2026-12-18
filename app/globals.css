@@ -87,5 +87,11 @@ a:hover {
 
 .footer {
   margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
   font-size: 0.875rem;
+}
+
+.footer p {
+  margin-bottom: 0.5rem;
 }

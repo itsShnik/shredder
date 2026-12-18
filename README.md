@@ -72,9 +72,11 @@ It deploys to Vercel as it is. On Vercel, the capture route uses [`@sparticuz/ch
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/itsShnik/shredder)
 
-## Built with
+## How it was made
 
-[Next.js](https://nextjs.org) 16, React 19, TypeScript and Canvas 2D. Written with [Claude Code](https://claude.com/claude-code).
+I made this while waiting for my agents to finish their work on [Slidely AI](https://slidely.ai).
+
+It's built with [Next.js](https://nextjs.org) 16, React 19, TypeScript and Canvas 2D, and was written in one session with [Claude Code](https://claude.com/claude-code). Hover the "Made with Claude" pill on the page to see what that took: messages, steps and tokens. The numbers live in [`components/build-stats.json`](components/build-stats.json).
 
 ## License
 

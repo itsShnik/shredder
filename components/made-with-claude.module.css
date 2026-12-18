@@ -1,22 +1,35 @@
-.pill {
+.wrap {
   --claude: #d97757;
+  position: relative;
+  display: inline-flex;
+}
+
+.pill {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   padding: 0.2rem 0.75rem 0.2rem 0.55rem;
+  font: inherit;
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.5;
   color: var(--muted);
-  text-decoration: none;
+  background: none;
   border: 1px solid var(--border);
   border-radius: 999px;
+  cursor: pointer;
   transition: border-color 0.2s, background 0.2s;
 }
 
-.pill:hover {
+.pill:hover,
+.wrap[data-open] .pill {
   border-color: color-mix(in srgb, var(--claude) 45%, var(--border));
   background: color-mix(in srgb, var(--claude) 7%, transparent);
+}
+
+.pill:focus-visible {
+  outline: 2px solid var(--claude);
+  outline-offset: 2px;
 }
 
 .glyph {
@@ -54,10 +67,79 @@
   }
 }
 
+/* The card with what it took. It shows on hover, on keyboard focus, or after a tap. */
+.card {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 17rem;
+  max-width: calc(100vw - 2.5rem);
+  padding: 0.85rem 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+}
+
+/* Bridges the gap so the card stays open while the pointer moves onto it. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -0.6rem 0 auto;
+  height: 0.6rem;
+}
+
+.wrap:hover .card,
+.wrap:focus-within .card,
+.wrap[data-open] .card {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.cardTitle {
+  font-weight: 500;
+}
+
+.rows {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.75rem;
+  align-items: baseline;
+  color: var(--muted);
+}
+
+.figure {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 500;
+  color: var(--claude);
+  text-align: right;
+}
+
+.footnote {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .text {
     animation: none;
     color: var(--muted);
     background: none;
+  }
+
+  .card {
+    transition: none;
   }
 }

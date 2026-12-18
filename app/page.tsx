@@ -63,10 +63,19 @@ export default function Page() {
         </p>
       </section>
 
-      <p className="muted footer">
-        By <a href="https://shnik.dev">Nikhil Shah</a>. Also running at{" "}
-        <a href="https://shnik.dev/shredder">shnik.dev/shredder</a>.
-      </p>
+      <footer className="muted footer">
+        <p>
+          I made this while waiting for my agents to finish their work on{" "}
+          <a href="https://slidely.ai" target="_blank" rel="noreferrer">
+            Slidely AI
+          </a>
+          .
+        </p>
+        <p>
+          By <a href="https://shnik.dev">Nikhil Shah</a>. Also running at{" "}
+          <a href="https://shnik.dev/shredder">shnik.dev/shredder</a>.
+        </p>
+      </footer>
     </main>
   )
 }
