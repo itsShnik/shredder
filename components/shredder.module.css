@@ -1,0 +1,294 @@
+.page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 6rem 1.25rem;
+}
+
+.intro {
+  margin-bottom: 2rem;
+}
+
+.intro h1 {
+  margin-bottom: 0.75rem;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.source {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.source:hover {
+  color: var(--fg);
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 0 0 4rem;
+}
+
+/* Segmented controls */
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.segmented button {
+  font: inherit;
+  font-size: 0.875rem;
+  padding: 0.3rem 0.8rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.segmented button:hover:not(:disabled) {
+  color: var(--fg);
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--code-bg);
+  color: var(--fg);
+}
+
+.segmented button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* Input */
+
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 3.5rem 1rem;
+  font: inherit;
+  color: var(--fg);
+  background: none;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.drop:hover,
+.dragging {
+  border-color: var(--muted);
+  background: var(--code-bg);
+}
+
+.dropTitle {
+  font-weight: 500;
+}
+
+.dropHint {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.urlForm {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.urlForm input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  padding: 0.55rem 0.8rem;
+  color: var(--fg);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+}
+
+.urlForm input:focus {
+  border-color: var(--muted);
+}
+
+/* The sheet at the slot */
+
+.feeder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.paperWindow {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.75rem 0.75rem 0;
+}
+
+.paper {
+  display: block;
+  max-width: min(100%, 22rem);
+  max-height: 26rem;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 6px 20px rgba(0, 0, 0, 0.1);
+  transform: translateY(0);
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.55, 0, 0.75, 0.35);
+}
+
+.feeding {
+  transform: translateY(105%);
+}
+
+.slot {
+  width: min(100%, 25rem);
+  height: 10px;
+  border-radius: 5px;
+  background: var(--fg);
+}
+
+/* Settings */
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.label {
+  min-width: 6.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.hint {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* Buttons */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.primary,
+.secondary {
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.15s, border-color 0.15s;
+}
+
+.primary {
+  color: var(--bg);
+  background: var(--fg);
+  border: 1px solid var(--fg);
+}
+
+.secondary {
+  color: var(--fg);
+  background: none;
+  border: 1px solid var(--border);
+}
+
+.secondary:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+.primary:disabled,
+.secondary:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* Output */
+
+.output {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.output[hidden] {
+  display: none;
+}
+
+.output canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.checker {
+  background-color: #fff;
+  background-image: linear-gradient(45deg, #e5e5e5 25%, transparent 25%),
+    linear-gradient(-45deg, #e5e5e5 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e5e5e5 75%),
+    linear-gradient(-45deg, transparent 75%, #e5e5e5 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.stats {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.note {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.error {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: #c2410c;
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding-top: 3.5rem;
+  }
+
+  .label {
+    min-width: 100%;
+  }
+}

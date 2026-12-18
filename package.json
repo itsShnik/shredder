@@ -1,0 +1,27 @@
+{
+  "name": "shredder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shred an image or a web page the way a P-4 cross-cut office shredder would, in the browser.",
+  "license": "MIT",
+  "repository": "github:itsShnik/shredder",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sparticuz/chromium": "^158.0.1",
+    "next": "^16.4.6",
+    "puppeteer-core": "^26.3.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.4",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}

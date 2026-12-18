@@ -1,0 +1,63 @@
+.pill {
+  --claude: #d97757;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.75rem 0.2rem 0.55rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.pill:hover {
+  border-color: color-mix(in srgb, var(--claude) 45%, var(--border));
+  background: color-mix(in srgb, var(--claude) 7%, transparent);
+}
+
+.glyph {
+  display: inline-block;
+  width: 1em;
+  text-align: center;
+  color: var(--claude);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* A soft highlight that sweeps across the words, like Claude's "thinking" text. */
+.text {
+  background: linear-gradient(
+      90deg,
+      var(--muted) 0%,
+      var(--muted) 40%,
+      var(--claude) 50%,
+      var(--muted) 60%,
+      var(--muted) 100%
+    )
+    0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 2.8s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text {
+    animation: none;
+    color: var(--muted);
+    background: none;
+  }
+}
