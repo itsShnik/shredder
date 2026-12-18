@@ -1,6 +1,6 @@
 # Shredder
 
-Shred an image or a web page the way a P-4 cross-cut office shredder would, and get the shreds back as an image. The cutting happens in your browser.
+Shred an image or a web page the way a cross-cut office shredder would, at any security level from P-3 to P-7, and get the shreds back as an image. The cutting happens in your browser.
 
 **Try it at [shnik.dev/shredder](https://shnik.dev/shredder).**
 
@@ -11,7 +11,7 @@ Shred an image or a web page the way a P-4 cross-cut office shredder would, and 
 ## What it does
 
 - **Input:** upload, drop or paste an image, or give it a web page URL.
-- **Security level:** P-4 for now. P-5, P-6 and P-7 are in the selector but not switched on yet.
+- **Security level:** P-3, P-4, P-5, P-6 or P-7. An A4 sheet comes out as about 370 pieces at P-3 and about 15,700 at P-7.
 - **Output:** one PNG. The shreds come out in order, or jumbled. Jumbled shreds can lie in a pile or spread out so that none overlap. The background can be dark, light or transparent.
 - **Again:** "Shake the bin" or "Shuffle" re-scatters the same shreds. "Shred again" cuts the sheet a new way.
 
@@ -19,12 +19,13 @@ Shred an image or a web page the way a P-4 cross-cut office shredder would, and 
 
 DIN 66399 sets the security levels for shredding paper. Each level caps the size of a particle:
 
-| Level | Largest particle | Widest particle | Cut used here |
-| --- | --- | --- | --- |
-| P-4 | 160 mm² | 6 mm | 4 × 40 mm |
-| P-5 | 30 mm² | 2 mm | 2 × 15 mm (planned) |
-| P-6 | 10 mm² | 1 mm | 0.8 × 12 mm (planned) |
-| P-7 | 5 mm² | 1 mm | 0.8 × 5 mm (planned) |
+| Level | Largest particle | Widest particle | Cut used here | Pieces from A4 |
+| --- | --- | --- | --- | --- |
+| P-3 | 320 mm² | no limit | 4 × 50 mm | about 370 |
+| P-4 | 160 mm² | 6 mm | 4 × 40 mm | about 450 |
+| P-5 | 30 mm² | 2 mm | 2 × 15 mm | about 2,200 |
+| P-6 | 10 mm² | 1 mm | 0.8 × 12 mm | about 6,700 |
+| P-7 | 5 mm² | 1 mm | 0.8 × 5 mm | about 15,700 |
 
 A cross-cut shredder pulls the sheet between two shafts stacked with cutting discs. The disc spacing slices it into strips, and teeth on the discs break each strip across. The discs are turned slightly against their neighbours, so the teeth form a helix along the shaft. That's why the cross cuts in neighbouring strips are staggered rather than lined up. The long edges are clean cuts, and the ends are torn.
 
@@ -45,7 +46,7 @@ The code is in [`components/shred.ts`](components/shred.ts):
 | `layoutInOrder` | Leaves every particle where it was, with small gaps between them. |
 | `layoutJumbled` | Shuffles the particles and drops them in a pile, at random angles. |
 | `layoutScattered` | Scatters them at random angles with none touching. It tries random spots for each piece and checks the pieces nearby for overlap. If the area fills up, it makes the area bigger and starts again. |
-| `render` | Draws a layout onto a canvas, clipping each particle out of the sheet. |
+| `render` | Draws a layout onto a canvas. Each particle is filled with the sheet as a pattern, so the print lines up without any clipping. That keeps P-7's 15,000-odd pieces to a fraction of a second. |
 
 ## Where your data goes
 

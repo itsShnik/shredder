@@ -10,7 +10,7 @@
 //
 // Everything here runs in the browser. Nothing is uploaded.
 
-export type LevelId = "P-4" | "P-5" | "P-6" | "P-7"
+export type LevelId = "P-3" | "P-4" | "P-5" | "P-6" | "P-7"
 
 export type Level = {
   id: LevelId
@@ -18,19 +18,20 @@ export type Level = {
   widthMm: number
   /** Particle length: the distance between cross cuts along a strip. */
   lengthMm: number
-  /** DIN 66399 limits for this level. */
+  /** DIN 66399 limits for this level. P-3 caps only the area of a cross-cut particle. */
   maxAreaMm2: number
-  maxWidthMm: number
+  maxWidthMm?: number
   available: boolean
 }
 
-// DIN 66399 sets an upper limit on particle size for each level. The particle sizes
-// are typical of real machines rated at that level.
+// DIN 66399 sets an upper limit on particle size for each level. Each level here cuts
+// particles inside that limit, at sizes real machines rated at that level use.
 export const LEVELS: Level[] = [
+  { id: "P-3", widthMm: 4, lengthMm: 50, maxAreaMm2: 320, available: true },
   { id: "P-4", widthMm: 4, lengthMm: 40, maxAreaMm2: 160, maxWidthMm: 6, available: true },
-  { id: "P-5", widthMm: 2, lengthMm: 15, maxAreaMm2: 30, maxWidthMm: 2, available: false },
-  { id: "P-6", widthMm: 0.8, lengthMm: 12, maxAreaMm2: 10, maxWidthMm: 1, available: false },
-  { id: "P-7", widthMm: 0.8, lengthMm: 5, maxAreaMm2: 5, maxWidthMm: 1, available: false },
+  { id: "P-5", widthMm: 2, lengthMm: 15, maxAreaMm2: 30, maxWidthMm: 2, available: true },
+  { id: "P-6", widthMm: 0.8, lengthMm: 12, maxAreaMm2: 10, maxWidthMm: 1, available: true },
+  { id: "P-7", widthMm: 0.8, lengthMm: 5, maxAreaMm2: 5, maxWidthMm: 1, available: true },
 ]
 
 /** The image is treated as an A4 sheet: its short side is 210 mm. */
@@ -200,9 +201,12 @@ const centre = (p: Particle) => ({ x: (p.minX + p.maxX) / 2, y: (p.minY + p.maxY
  */
 export function layoutInOrder(cut: Cut, seed: number): Layout {
   const rand = mulberry32(seed)
-  const { pxPerMm } = cut
-  const stripGap = 1.6 * pxPerMm
-  const cutGap = 2.5 * pxPerMm
+  const { pxPerMm, level } = cut
+  // The gaps follow the size of the pieces, so fine shreds aren't lost in empty space,
+  // but stay wide enough to see.
+  const stripGap = Math.max(0.5, 0.4 * level.widthMm) * pxPerMm
+  const cutGap = Math.max(0.6, level.lengthMm / 16) * pxPerMm
+  const wobble = 0.3 * Math.min(stripGap, cutGap)
   const margin = 8 * pxPerMm
   const maxIndex = Math.max(...cut.particles.map((p) => p.index))
 
@@ -217,7 +221,7 @@ export function layoutInOrder(cut: Cut, seed: number): Layout {
     const across = particle.strip * stripGap
     const along = particle.index * cutGap
     // Real particles never land perfectly straight.
-    const jitter = () => (rand() - 0.5) * 0.5 * pxPerMm
+    const jitter = () => (rand() - 0.5) * wobble
     return {
       particle,
       x: margin + c.x + (cut.vertical ? across : along) + jitter(),
@@ -306,8 +310,9 @@ function overlaps(a: Footprint, b: Footprint) {
  */
 export function layoutScattered(cut: Cut, seed: number): Layout {
   const rand = mulberry32(seed)
-  const { pxPerMm } = cut
-  const gap = 1.5 * pxPerMm
+  const { pxPerMm, level } = cut
+  // Space between pieces, in step with their size: 1.5 mm for P-3 and P-4, less below.
+  const gap = Math.min(1.5, Math.max(0.4, 0.375 * level.widthMm)) * pxPerMm
   const pad = 6 * pxPerMm
 
   const pieces = shuffle(cut.particles, rand).map((particle) => ({
@@ -321,20 +326,23 @@ export function layoutScattered(cut: Cut, seed: number): Layout {
 
   // Start fairly tight and loosen until everything fits. Long thin pieces at random
   // angles block a lot of space, so this usually settles at about a third coverage.
-  let scatterArea = area / 0.38
+  // With thousands of pieces each restart is costly, so the fine levels start looser.
+  let scatterArea = area / (pieces.length > 1500 ? 0.3 : 0.38)
 
   for (let attempt = 0; attempt < 25; attempt++, scatterArea *= 1.08) {
     const width = Math.sqrt(scatterArea * aspect)
     const height = scatterArea / width
     const cell = longest
-    const buckets = new Map<string, Footprint[]>()
+    const columns = Math.ceil(width / cell) + 1
+    const buckets = new Map<number, Footprint[]>()
     const placements: Placement[] = []
 
+    // The grid cells a footprint touches, as numbers: P-7 places thousands of pieces.
     const cellsFor = (f: Footprint, ex: number, ey: number) => {
-      const keys: string[] = []
+      const keys: number[] = []
       for (let cx = Math.floor((f.x - ex) / cell); cx <= Math.floor((f.x + ex) / cell); cx++) {
         for (let cy = Math.floor((f.y - ey) / cell); cy <= Math.floor((f.y + ey) / cell); cy++) {
-          keys.push(`${cx},${cy}`)
+          keys.push(cy * columns + cx)
         }
       }
       return keys
@@ -415,6 +423,21 @@ export function render(canvas: HTMLCanvasElement, sheet: CanvasImageSource, cut:
   const { pxPerMm } = cut
   // Thousands of soft shadows get slow, so the finer levels go without.
   const shadows = layout.placements.length < 3000
+  const shadowColor = background === "dark" ? "rgba(0,0,0,0.55)" : "rgba(0,0,0,0.28)"
+
+  // Each particle is filled with the sheet itself as a pattern. A pattern follows the
+  // transform in force when it's used, so once the context is moved and turned to where
+  // the particle goes, the print lines up with the particle's outline in sheet
+  // coordinates. That's one fill per particle, with no clipping, which keeps P-7's
+  // fifteen thousand pieces quick. The sheet is opaque (white behind any transparency),
+  // so the fill is the paper and the print at once.
+  const paper = ctx.createPattern(sheet, "no-repeat") ?? "#ffffff"
+
+  // Cut paper shows a thin pale edge where the fibres are exposed. Keep it thin on
+  // narrow pieces, or it whitens them.
+  ctx.lineWidth = Math.min(0.3, 0.15 * cut.level.widthMm) * pxPerMm
+  ctx.strokeStyle = "rgba(255,255,255,0.55)"
+  ctx.fillStyle = paper
 
   for (const { particle, x, y, angle } of layout.placements) {
     const c = centre(particle)
@@ -422,33 +445,22 @@ export function render(canvas: HTMLCanvasElement, sheet: CanvasImageSource, cut:
     particle.poly.forEach((p, i) => (i === 0 ? path.moveTo(p.x, p.y) : path.lineTo(p.x, p.y)))
     path.closePath()
 
-    ctx.save()
+    ctx.setTransform(scale, 0, 0, scale, 0, 0)
     ctx.translate(x, y)
     ctx.rotate(angle)
     ctx.translate(-c.x, -c.y)
 
-    // The paper itself, casting a little shadow.
+    // The paper, casting a little shadow.
     if (shadows) {
-      ctx.shadowColor = background === "dark" ? "rgba(0,0,0,0.55)" : "rgba(0,0,0,0.28)"
-      ctx.shadowBlur = 1.2 * pxPerMm
-      ctx.shadowOffsetY = 0.4 * pxPerMm
+      ctx.shadowColor = shadowColor
+      ctx.shadowBlur = 1.2 * pxPerMm * scale
+      ctx.shadowOffsetY = 0.4 * pxPerMm * scale
     }
-    ctx.fillStyle = "#ffffff"
     ctx.fill(path)
-    ctx.shadowColor = "transparent"
-
-    // The printed image, clipped to the particle. Only copy the part we need.
-    ctx.clip(path)
-    const w = particle.maxX - particle.minX
-    const h = particle.maxY - particle.minY
-    ctx.drawImage(sheet, particle.minX, particle.minY, w, h, particle.minX, particle.minY, w, h)
-
-    // Cut paper shows a thin pale edge where the fibres are exposed.
-    ctx.lineWidth = 0.3 * pxPerMm
-    ctx.strokeStyle = "rgba(255,255,255,0.55)"
+    if (shadows) ctx.shadowColor = "transparent"
     ctx.stroke(path)
-    ctx.restore()
   }
+  ctx.setTransform(1, 0, 0, 1, 0, 0)
 }
 
 /**

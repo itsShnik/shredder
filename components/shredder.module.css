@@ -30,6 +30,18 @@
   color: var(--fg);
 }
 
+.footer {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.footer p {
+  margin-bottom: 0.5rem;
+}
+
 .tool {
   display: flex;
   flex-direction: column;

@@ -14,21 +14,38 @@ export default function Page() {
           </a>
         </div>
         <p className="muted">
-          Feed it an image or a web page and get the shreds back as an image, cut the way a real P-4 office
-          shredder would cut them. Your images never leave your browser.
+          Feed it an image or a web page and get the shreds back as an image, cut the way a real office
+          shredder would, at any security level from P-3 to P-7. Your images never leave your browser.
         </p>
       </header>
 
       <Shredder />
 
       <section className="prose">
-        <h2>What P-4 means</h2>
+        <h2>What the levels mean</h2>
         <p>
           DIN 66399 is the standard for destroying data carriers, and for paper it has seven security levels,
-          P-1 to P-7. Each level caps how big a shred can be. At P-4, no particle may be larger than 160 mm² or
-          wider than 6 mm. A typical P-4 cross-cut shredder turns paper into pieces about 4 × 40 mm, so that is
-          what this one does.
+          P-1 to P-7. Each level caps how big a shred can be: the higher the level, the smaller the pieces and the
+          harder they are to put back together. P-4 is the usual level for office paper, and P-7 is meant for
+          top-secret material. This shredder does P-3 to P-7, each at a size real machines at that level cut:
         </p>
+        <ul>
+          <li>
+            <strong>P-3</strong>: at most 320 mm² a piece. Cuts 4&nbsp;×&nbsp;50&nbsp;mm, about 370 pieces from an A4 sheet.
+          </li>
+          <li>
+            <strong>P-4</strong>: at most 160 mm² and 6 mm wide. Cuts 4&nbsp;×&nbsp;40&nbsp;mm, about 450 pieces.
+          </li>
+          <li>
+            <strong>P-5</strong>: at most 30 mm² and 2 mm wide. Cuts 2&nbsp;×&nbsp;15&nbsp;mm, about 2,200 pieces.
+          </li>
+          <li>
+            <strong>P-6</strong>: at most 10 mm² and 1 mm wide. Cuts 0.8&nbsp;×&nbsp;12&nbsp;mm, about 6,700 pieces.
+          </li>
+          <li>
+            <strong>P-7</strong>: at most 5 mm² and 1 mm wide. Cuts 0.8&nbsp;×&nbsp;5&nbsp;mm, about 15,700 pieces.
+          </li>
+        </ul>
 
         <h2>How a cross-cut shredder cuts</h2>
         <p>
@@ -63,7 +80,7 @@ export default function Page() {
         </p>
       </section>
 
-      <footer className="muted footer">
+      <footer className={styles.footer}>
         <p>
           I made this while waiting for my agents to finish their work on{" "}
           <a href="https://slidely.ai" target="_blank" rel="noreferrer">

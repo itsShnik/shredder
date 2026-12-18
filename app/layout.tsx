@@ -7,7 +7,7 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 export const metadata: Metadata = {
   title: "Shredder",
-  description: "Shred an image or a web page the way a P-4 office shredder would. It all happens in your browser.",
+  description: "Shred an image or a web page the way an office shredder would, from P-3 to P-7. It all happens in your browser.",
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
